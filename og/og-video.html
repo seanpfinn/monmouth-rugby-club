@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OG video</title>
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0F1538}
+#c{position:relative;width:1200px;height:630px;overflow:hidden;background:radial-gradient(90% 90% at 75% 10%,#2A3577 0%,#18204F 45%,#0F1538 100%);font-family:"Instrument Sans",sans-serif;color:#fff}
+.grain{position:absolute;inset:0;opacity:.45;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.left{position:absolute;left:64px;top:48px;width:560px}
+.patch{width:92px;height:92px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #18204F,0 0 0 6px #fff,0 0 0 8px #7A1E43;display:grid;place-items:center;will-change:transform,opacity}
+.patch svg{width:84px;height:84px}
+.kick{margin-top:26px;font:700 16px/1 "Instrument Sans";letter-spacing:.12em;text-transform:uppercase;color:#8DBDE6;will-change:opacity,transform}
+.h1{margin-top:14px;font:900 118px/.98 "Big Shoulders";text-transform:uppercase;letter-spacing:-.015em}
+.ln{display:block;overflow:hidden;padding:.2em .14em .12em;margin:-.2em -.14em -.12em}
+.ln>span{display:inline-block;will-change:transform}
+.h1 em{font:italic 600 .84em/1 "Zilla Slab";text-transform:none;color:#8DBDE6;margin-right:.04em}
+.sub{margin-top:6px;font:500 22px/1.4 "Instrument Sans";color:rgba(255,255,255,.86);will-change:opacity,transform}
+.stage{position:absolute;right:40px;top:40px;width:500px;height:500px;border-radius:26px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2A3577 0%,#0F1538 70%);box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.moon{position:absolute;right:12%;top:8%;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFF8E6,#E9DDBE);box-shadow:0 0 50px rgba(255,240,200,.35)}
+.facade{position:absolute;left:10%;right:10%;top:9%;height:26%;display:flex;align-items:flex-end;gap:4%}
+.bld{flex:1;height:100%;background:#E9E1CF;clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);position:relative;background-image:linear-gradient(90deg,transparent 18%,#2B2420 18% 22%,transparent 22% 78%,#2B2420 78% 82%,transparent 82%),linear-gradient(0deg,transparent 46%,#2B2420 46% 50%,transparent 50%);opacity:.9}
+.bld:last-child{flex:1.15;height:112%}
+.door{position:absolute;left:50%;bottom:0;width:18%;height:34%;transform:translateX(-50%);background:#7A1E43;border-radius:4px 4px 0 0}
+.win{position:absolute;bottom:42%;width:16%;height:18%;background:#F3C76B;box-shadow:0 0 18px rgba(243,199,107,.55)}
+.win.l{left:20%}.win.r{right:20%}
+.sign{position:absolute;left:46%;top:14%;width:78px;height:78px;border-radius:50%;background:#111;border:3px solid #D8CDBB;display:grid;place-items:center;font:700 13px/1.05 "Zilla Slab";text-align:center;color:#F2EAD8;text-transform:uppercase;transform:rotate(-6deg)}
+.ground{position:absolute;left:-30%;right:-30%;bottom:-6%;height:58%;perspective:620px;perspective-origin:50% -40%}
+.path{position:absolute;inset:0;transform:rotateX(56deg);transform-origin:50% 100%;background:#D8CDBB}
+.pb{position:absolute;border-radius:2px;background:linear-gradient(180deg,#AE5236,#8E3D27);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.2);will-change:transform,opacity}
+.pb.alt{background:linear-gradient(180deg,#A44A31,#843723)}
+.pb.you{background:linear-gradient(180deg,#E7A6C0,#C97A9A)}
+.cu{position:absolute;left:50%;top:58%;width:370px;height:185px;border-radius:6px;background:linear-gradient(180deg,#B85A3E,#93412A);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -6px 0 rgba(0,0,0,.18),0 30px 50px rgba(0,0,0,.45);display:grid;place-content:center;gap:4px;text-align:center;will-change:transform,opacity}
+.cu::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.4px) 0 0/7px 7px}
+.eng{position:relative;font:700 24px/1.15 "Zilla Slab";letter-spacing:.08em;text-transform:uppercase;color:#4A1A0F;text-shadow:0 1px 0 rgba(255,214,190,.35),0 -1px 0 rgba(0,0,0,.35);height:28px;white-space:pre}
+.cap{position:absolute;left:14px;bottom:12px;font:600 14px/1 "Instrument Sans";background:rgba(15,21,56,.75);padding:7px 11px;border-radius:999px}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:46px;background:#7A1E43;overflow:hidden;display:flex;align-items:center}
+.track{white-space:nowrap;font:800 20px/1 "Big Shoulders";letter-spacing:.06em;text-transform:uppercase;will-change:transform}
+.track b{color:#E7A6C0;margin:0 18px}
+.tabbar{position:absolute;right:65px;bottom:66px;width:450px;height:64px;border-radius:22px;background:#fff;display:flex;align-items:center;gap:6px;padding:8px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.4);will-change:transform}
+.tbl{width:48px;height:48px;border-radius:50%;background:#18204F;display:grid;place-items:center;flex:none}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px/1 "Instrument Sans";color:#18204F}
+.tb svg{width:22px;height:22px}
+.tbc{flex:none;height:48px;padding:0 18px;border-radius:16px;background:#7A1E43;color:#fff;font:700 15px/48px "Instrument Sans"}
+</style></head><body>
+<div id="c">
+  <div class="grain"></div>
+  <div class="left">
+    <div class="patch" id="patch"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs><text font-family="Big Shoulders" font-weight="900" font-size="11.5" letter-spacing="1.2" fill="#18204F"><textPath href="#ring">MONMOUTH RFC · EST. 1973 ·</textPath></text><path d="M36 34h28v18c0 9-6 14-14 18-8-4-14-9-14-18z" fill="#8DBDE6"/><path d="M50 34h14v18c0 9-6 14-14 18z" fill="#7A1E43"/><path d="M36 43h28" stroke="#fff" stroke-width="2.5"/></svg></div>
+    <p class="kick" id="kick">Character · Competition · Community</p>
+    <h1 class="h1"><span class="ln"><span id="l1">More than</span></span><span class="ln"><span id="l2"><em>a</em> club.</span></span></h1>
+    <p class="sub" id="sub">Men's &amp; Renegades rugby in Monmouth County,<br>since 1973.</p>
+  </div>
+  <div class="stage">
+    <span class="moon"></span>
+    <div class="facade"><div class="bld"><span class="win l"></span><span class="win r"></span></div><div class="bld"><span class="door"></span><span class="win l"></span><span class="win r"></span></div></div>
+    <div class="sign">The<br>Wilde<br>Rover</div>
+    <div class="ground"><div class="path" id="path"></div></div>
+    <div class="cu" id="cu"><span class="eng" id="e0"></span><span class="eng" id="e1"></span><span class="eng" id="e2"></span></div>
+    <span class="cap">The Walk of Honor</span>
+  </div>
+  <div class="tabbar" id="tabbar">
+    <span class="tbl"><svg viewBox="0 0 100 100" width="40" height="40"><path d="M36 30h28v20c0 10-6 15-14 19-8-4-14-9-14-19z" fill="#8DBDE6"/><path d="M50 30h14v20c0 10-6 15-14 19z" fill="#E7A6C0"/></svg></span>
+    <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="9.5" ry="6" transform="rotate(-35 12 12)"/><path d="M8.5 15.5l7-7M10 11l3 3M11.5 9.5l3 3"/></svg>Teams</span>
+    <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Match day</span>
+    <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10l-1 16H8z"/><path d="M7.4 9h9.2"/></svg>Rover</span>
+    <span class="tbc">Join the club</span>
+  </div>
+  <div class="ticker"><div class="track" id="track"></div></div>
+</div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const spring=x=>{x=clamp(x);return 1-Math.exp(-6.5*x)*Math.cos(9*x)};
+const fade=(t,s,d=.25)=>clamp((t-s)/d);
+const P=document.getElementById('path');
+const rows=9,cols=8,bw=100/cols,bh=100/rows,g=.55;const bricks=[];
+for(let r=0;r<rows;r++){const off=r%2?-bw/2:0;for(let c=0;c<cols+1;c++){const x=off+c*bw;if(x>=100)continue;const d=document.createElement('span');const you=(r===5&&c===4);d.className='pb'+((r+c)%3===0?' alt':'')+(you?' you':'');d.style.cssText=`left:${x+g/2}%;top:${r*bh+g/2}%;width:${bw-g}%;height:${bh-g}%`;P.appendChild(d);bricks.push({d,delay:(rows-r)*.07+c*.018,you})}}
+const seg='Est. 1973<b>✦</b>EPRU Division 2<b>✦</b>Men\'s &amp; Renegades<b>✦</b>Thompson Park, Lincroft<b>✦</b>The Wilde Rover, Red Bank<b>✦</b>New players always welcome<b>✦</b>';
+const tr=document.getElementById('track');tr.innerHTML=seg+seg+seg+seg;
+const lines=['MONMOUTH RFC','MORE THAN A CLUB','EST. 1973'];const E=[0,1,2].map(i=>document.getElementById('e'+i));
+const total=lines.join('').length;
+const $=id=>document.getElementById(id);
+function render(t){
+  bricks.forEach(b=>{const k=spring((t-.15-b.delay)/.6);const o=fade(t,.15+b.delay,.2);b.d.style.opacity=o;b.d.style.transform=`translate3d(0,${(1-k)*-40}px,0)`;if(b.you){const glow=fade(t,5.3,.5);b.d.style.boxShadow=`0 0 0 ${3*glow}px #fff,0 0 ${30*glow}px rgba(231,166,192,${.8*glow})`}});
+  const pk=spring((t-.55)/.9);$('patch').style.opacity=fade(t,.55);$('patch').style.transform=`translate3d(0,${(1-pk)*30}px,0) scale(${.85+.15*pk})`;
+  $('kick').style.opacity=fade(t,.9,.3);$('kick').style.transform=`translate3d(0,${(1-ease((t-.9)/.6))*16}px,0)`;
+  $('l1').style.transform=`translate3d(0,${(1-ease((t-1.1)/.9))*110}%,0)`;
+  $('l2').style.transform=`translate3d(0,${(1-ease((t-1.25)/.9))*110}%,0)`;
+  $('sub').style.opacity=fade(t,1.8,.35);$('sub').style.transform=`translate3d(0,${(1-ease((t-1.8)/.7))*16}px,0)`;
+  const ck=spring((t-2.2)/1.0);$('cu').style.opacity=fade(t,2.2,.25);$('cu').style.transform=`translate3d(-50%,${-50-(1-ck)*90}%,0) rotate(${-2-(1-ck)*6}deg)`;
+  const n=Math.floor(clamp((t-3.0)/2.0)*total);let used=0;lines.forEach((L,i)=>{const k=clamp(n-used,0,L.length);E[i].textContent=L.slice(0,k)||' ';used+=L.length});
+  tr.style.transform=`translate3d(${-Math.round(t*60)}px,0,0)`;
+  const tk=spring((t-6.1)/.9);$('tabbar').style.transform=`translate3d(0,${(1-tk)*160}px,0)`;
+}
+window.render=render;render(0);
+</script></body></html>
