@@ -1,8 +1,8 @@
 # Monmouth Rugby Football Club: redesign proposal
 
-[![Monmouth RFC social preview: an engraved brick reading Monmouth RFC, More than a club, Est. 1973 is laid into the Walk of Honor outside The Wilde Rover while the headline More than a club lands and the mobile tab bar rises](og/og-preview.gif)](og/og-video.mp4)
+[![Monmouth RFC social preview: plum, white and sky-blue kit hoops sweep across the frame, then a navy field closes in around the MONMOUTH wordmark and the Rugby Football Club lockup lands](og/og-preview.gif)](og/og-video.mp4)
 
-<sub>Social preview video, 1200×630 at 60 fps. Click for the full-quality mp4. Interim cut: see "Notes before launch".</sub>
+<sub>Social preview video, 1200×630 at 60 fps. Click for the full-quality mp4.</sub>
 
 A single-file concept homepage for **monmouthrugbyclub.com**, the site of Monmouth Rugby Football Club (founded 1973 at Brookdale Community College; men's side and the Monmouth Renegades women's side in EPRU Division 2; home pitch Thompson Park, Lincroft; clubhouse The Wilde Rover, Red Bank). Replaces the current WordPress + WooCommerce block theme (Bluehost "WonderBlocks" starter).
 
@@ -50,10 +50,14 @@ Security note kept out of writing to the club: the public staging path (item 8).
 - Phones: hero chips, match-day stops, Rover photos and join steps become snap-scrolling swipe rows; the Walk of Honor stage moves above the form; team text comes before the fixtures.
 - Verified at 1440/390/360: no horizontal overflow, no console errors, axe 0 violations, no targets under 24px, tab bar visible at every scroll position with and without reduced motion, one scroll-spy item per mapped section, tabs/menu keyboard behavior OK.
 
+## Pass: Dec 3 — brand-led social preview
+
+- Replaced the first OG cut (illustrated Rover facade, floating brick, mock tab bar), which replayed the hero set piece, with a type-and-kit piece: hoops slide in from alternating sides, a navy field irises in around a knocked-out MONMOUTH wordmark fitted to 1056px, the hoops keep crawling slowly inside the letters, and the lockup and collar stripe land. Navy hoops were dropped from the fabric so the letterforms stay solid against the navy field. Frame-to-frame motion checked for even steps. OG/Twitter alt text and the VideoObject description updated.
+
 ## Notes before launch
 
 - **Photos and crest are hotlinked** from the club's WordPress media library (`i0.wp.com`). Move them to the new host at launch and confirm the club holds the rights (bar photo shows members).
-- **Interim social preview.** The sandbox couldn't download the club's images, so the OG video/image use a typographic MRFC roundel instead of the real crest and lead with the brick set piece rather than the club photo. Re-cut with the real crest and Monmouth Day photo when the media is attached (`og/og-video.html`).
+- **Social preview** is deliberately brand-led rather than a replay of the hero: the kit hoops (plum with white and sky pinstripes) sweep in, a navy field irises down to the MONMOUTH wordmark cut out of them, and the Rugby Football Club / Est. 1973 / "More than a club." lockup lands over a kit-collar stripe. No illustration or UI. The crest isn't in it yet (the sandbox couldn't download club media); add it to the lockup once the master file is in hand.
 - **Icons** (`favicon.svg`, `logo.svg`, PNG icons) are a simplified quartered shield from the crest's colors. Replace with marks cut from the club's master crest vector.
 - **No invented claims.** Every fact is from the live site. Confirm: Renegades seasons (the women's page copy duplicated the men's, so "Spring & Fall" and Tue/Thu practice are assumed shared); the Renegades' Oct 24 opponent; brick pricing by size ($100 vs $150 is implied by the range, not stated); engraving line counts (set to 3/4 for the demo; the vendor sets the real limits).
 - Join and newsletter links go to the club's existing Google Form and Mailchimp page.
